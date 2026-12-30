@@ -1,5 +1,6 @@
 /private/portfolio/config.php*
 /private/portfolio/config.local.php*
+/private/portfolio/branding/
 .env
 .env.*
 *.bak

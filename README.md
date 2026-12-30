@@ -95,3 +95,17 @@ Para publicação pública: ative HTTPS e configure no provedor proteção contr
 ## Versionamento e atualização pelo GitHub
 
 Em uma instalação existente, conecte a pasta do domínio (a que contém `public_html/` e `private/`), e não apenas `public_html/`, ao repositório. Faça backup fora da raiz pública e verifique se a pasta ainda não é um repo Git. Em uma instalação sem Git, inicialize com `git init -b main`, adicione `origin` com `git remote add origin https://github.com/MiguelAlmeidaJ/portfolio.git`, faça `git fetch origin` e use `git reset --mixed origin/main` para alinhar o histórico sem sobrescrever os arquivos existentes. Defina o upstream com `git branch --set-upstream-to=origin/main main`. Instale a `.gitignore` do repositório antes de adicionar arquivos e revise `git status --short`. Preserve `private/portfolio/config.php` e backups de configuração fora da raiz pública e do Git. Depois de revisar as diferenças e deixar a árvore de trabalho limpa, atualize com `git pull --ff-only origin main`. Não execute `git add .` indiscriminadamente na hospedagem. O Git não atualiza o MySQL; migrações futuras devem ser avaliadas separadamente.
+
+## Configurações administrativas
+
+Acesse `/admin/` e abra Configurações. Há duas abas:
+
+- **Identidade Visual:** envie e visualize a logo e o favicon, ou restaure os padrões. Logo PNG/JPG/WebP (até 4 MB); favicon quadrado PNG/ICO (até 1 MB e 1024 px). Os arquivos ficam em `private/portfolio/branding/` e são publicados por uma rota PHP que valida o formato. Nunca coloque os uploads na pasta pública. A pasta é ignorada pelo Git; faça backup dela separadamente. O usuário do processo PHP precisa conseguir criar e gravar a pasta, sem permissões abertas a todos. Ajuste os limites `upload_max_filesize` e `post_max_size` da hospedagem se necessário. O ícone pode permanecer temporariamente em cache no navegador.
+- **Database:** consulte conexão, tempo de resposta do teste, versão e tabela/colunas essenciais; veja o histórico e execute migrações pendentes. Trata-se de diagnóstico somente leitura, não de verificação física ou reparo das tabelas. Faça backup de produção antes de executar. O usuário MySQL precisa de acesso de leitura ao esquema do próprio banco, permissões de INSERT na tabela de controle e CREATE para as migrações iniciais; futuras alterações podem exigir ALTER ou outros privilégios estritamente necessários.
+
+### Novas migrações
+
+Adicione à pasta `private/portfolio/migrations/` um arquivo PHP versionado no formato `AAAAMMDDHHMMSS_nome_da_migracao.php`. Use o mesmo formato das migrações iniciais: um array com `description` e `sql` (uma instrução SQL por arquivo); opcionalmente `requires` mapeia uma tabela às colunas esperadas depois da execução. Mantenha a instrução idempotente e revise em desenvolvimento antes de aplicar em produção.
+
+As duas migrações iniciais usam CREATE TABLE IF NOT EXISTS para reconhecer instalações já existentes sem alterar os dados. Na primeira execução, o controle `portfolio_schema_migrations` será criado. O executor registra versão, checksum SHA-256 e data, usa um bloqueio MySQL para impedir concorrência e bloqueia históricos com arquivos modificados ou removidos. Nunca edite migrações aplicadas; crie novas versões. Não há rollback automático de DDL no MySQL. Se uma migração falhar, revise os logs e a estrutura antes de executar novamente.
+
