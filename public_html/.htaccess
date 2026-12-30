@@ -3,5 +3,22 @@ DirectoryIndex index.html index.php
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "DENY"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
-    Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' https: http:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' https: http: blob:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+</IfModule>
+
+# Friendly, explicitly mapped routes (no blanket .php exposure or catch-all).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^admin/(projetos|novo-projeto|editar-projeto|mensagens|conteudo|analytics|configuracoes)/$ admin/$1 [R=302,L]
+    RewriteRule ^admin/projetos$ admin/projects.php [L]
+    RewriteRule ^admin/novo-projeto$ admin/project.php [L]
+    RewriteRule ^admin/editar-projeto$ admin/project.php [L]
+    RewriteRule ^admin/mensagens$ admin/messages.php [L]
+    RewriteRule ^admin/conteudo$ admin/cms.php [L]
+    RewriteRule ^admin/analytics$ admin/analytics.php [L]
+    RewriteRule ^admin/configuracoes$ admin/settings.php [L]
+    RewriteRule ^api/portfolio$ api/index.php [L]
+    RewriteRule ^api/branding$ api/branding.php [L]
+    RewriteRule ^api/documento$ api/document.php [L]
+    RewriteRule ^api/imagem-projeto$ api/project-image.php [L]
 </IfModule>

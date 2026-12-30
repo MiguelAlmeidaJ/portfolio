@@ -4,14 +4,15 @@ require dirname(__DIR__,2).'/private/portfolio/bootstrap.php';
 require dirname(__DIR__,2).'/private/portfolio/admin_layout.php';
 require dirname(__DIR__,2).'/private/portfolio/cms.php';
 security_headers();start_session();
-if(!is_admin()){header('Location: index.php',true,303);exit;}
+admin_legacy_redirect(admin_route('cms',array_intersect_key($_GET,array_flip(['tab','edit','days']))));
+if(!is_admin()){header('Location: ./',true,303);exit;}
 $tabs=['content'=>'Textos do site','experience'=>'Experiências','skills'=>'Habilidades','resume'=>'Currículo','certificates'=>'Certificados'];
 $tab=field($_GET,'tab');if(!isset($tabs[$tab]))$tab='content';
 $notice=(string)($_SESSION['cms_notice']??'');unset($_SESSION['cms_notice']);
 $error='';$record=null;$edit=null;$editRequested=isset($_GET['edit']);$editId=field($_GET,'edit');
 $listTab=in_array($tab,['experience','skills','certificates'],true);
 function cms_redirect(string $tab,string $message): void {
-    $_SESSION['cms_notice']=$message;header('Location: cms.php?tab='.rawurlencode($tab),true,303);exit;
+    $_SESSION['cms_notice']=$message;header('Location: conteudo?tab='.rawurlencode($tab),true,303);exit;
 }
 function cms_hidden(string $csrf,int $revision,string $action,string $id=''): void {
     ?><input type="hidden" name="csrf" value="<?=e($csrf)?>"><input type="hidden" name="revision" value="<?=e($revision)?>"><input type="hidden" name="action" value="<?=e($action)?>"><input type="hidden" name="id" value="<?=e($id)?>"><?php
@@ -80,11 +81,11 @@ try{
 $csrf=csrf_token();admin_navigation_start('cms','Conteúdo',$csrf);
 ?>
 <header class="workspace-heading"><div><h1>Conteúdo</h1><p>Atualize o portfólio sem editar o código-fonte.</p></div><a class="btn btn-outline" href="../" target="_blank" rel="noopener">Ver site ↗</a></header>
-<nav class="cms-tabs" aria-label="Seções de conteúdo"><?php foreach($tabs as $key=>$label):?><a href="cms.php?tab=<?=e($key)?>" <?=$key===$tab?'class="active" aria-current="page"':''?>><?=e($label)?></a><?php endforeach;?></nav>
+<nav class="cms-tabs" aria-label="Seções de conteúdo"><?php foreach($tabs as $key=>$label):?><a href="conteudo?tab=<?=e($key)?>" <?=$key===$tab?'class="active" aria-current="page"':''?>><?=e($label)?></a><?php endforeach;?></nav>
 <?php if($notice):?><p class="admin-alert" role="status"><?=e($notice)?></p><?php endif;?>
 <?php if($error):?><p class="admin-alert error" role="alert"><?=e($error)?></p><?php endif;?>
 <?php if(!$record):?>
-<section class="workspace-panel empty-state"><strong>Configuração necessária</strong><p>Os dados existentes do site continuam disponíveis. Faça backup e aplique as migrações para habilitar o CMS.</p><a class="btn btn-primary" href="settings.php?tab=database">Abrir Database ↗</a></section>
+<section class="workspace-panel empty-state"><strong>Configuração necessária</strong><p>Os dados existentes do site continuam disponíveis. Faça backup e aplique as migrações para habilitar o CMS.</p><a class="btn btn-primary" href="configuracoes?tab=database">Abrir Database ↗</a></section>
 <?php elseif($tab==='content'):?>
 <form method="post" class="cms-text-form"><?php cms_hidden($csrf,$record['revision'],'save');?>
 <?php
@@ -111,7 +112,7 @@ foreach($groups as $heading=>$keys):?>
 $data=cms_sorted($record['data']);$singular=['experience'=>'experiência','skills'=>'grupo de habilidades','certificates'=>'certificado'][$tab];$formTitle=$edit?'Editar '.$singular:'Novo registro';?>
 <?php if($editRequested):
 $v=$edit??['id'=>'','title'=>'','order'=>count($data)?min(100000,(int)end($data)['order']+10):10,'published'=>1];?>
-<section class="workspace-panel"><div class="panel-header"><div><h2><?=e($formTitle)?></h2><p>Use a ordem para controlar a posição no site.</p></div><a class="panel-link" href="cms.php?tab=<?=e($tab)?>">← Voltar</a></div>
+<section class="workspace-panel"><div class="panel-header"><div><h2><?=e($formTitle)?></h2><p>Use a ordem para controlar a posição no site.</p></div><a class="panel-link" href="conteudo?tab=<?=e($tab)?>">← Voltar</a></div>
 <form method="post" enctype="multipart/form-data" class="admin-form"><?php cms_hidden($csrf,$record['revision'],'save',(string)$v['id']);?>
 <div class="cms-field-grid">
 <?php cms_field_view('title',$tab==='experience'?'Cargo':($tab==='skills'?'Nome do grupo':'Título do certificado'),$v['title'],120);?>
@@ -126,11 +127,11 @@ $v=$edit??['id'=>'','title'=>'','order'=>count($data)?min(100000,(int)end($data)
 <label>Ordem de exibição<input type="number" name="order" min="-100000" max="100000" required value="<?=e($v['order'])?>"></label>
 </div>
 <?php cms_checkbox('published','Mostrar no portfólio',(int)$v['published']===1);?>
-<div class="admin-form-buttons"><button class="btn btn-primary" type="submit">Salvar</button><a class="btn btn-outline" href="cms.php?tab=<?=e($tab)?>">Cancelar</a></div>
+<div class="admin-form-buttons"><button class="btn btn-primary" type="submit">Salvar</button><a class="btn btn-outline" href="conteudo?tab=<?=e($tab)?>">Cancelar</a></div>
 </form></section>
 <?php else:?>
-<section class="workspace-panel"><div class="panel-header"><div><h2><?=e($tabs[$tab])?></h2><p><?=e(count($data))?> registros · <?=e(count(cms_public_items($data)))?> publicados</p></div><a class="btn btn-primary" href="cms.php?tab=<?=e($tab)?>&amp;edit=new">＋ Adicionar</a></div>
+<section class="workspace-panel"><div class="panel-header"><div><h2><?=e($tabs[$tab])?></h2><p><?=e(count($data))?> registros · <?=e(count(cms_public_items($data)))?> publicados</p></div><a class="btn btn-primary" href="conteudo?tab=<?=e($tab)?>&amp;edit=new">＋ Adicionar</a></div>
 <?php if(!$data):?><div class="empty-state"><strong>Nenhum registro cadastrado</strong><p>Adicione seu primeiro registro para exibi-lo no portfólio.</p></div><?php else:?>
-<div class="cms-list"><?php foreach($data as $item):?><article class="cms-list-row"><div class="cms-list-name"><h3><?=e($item['title'])?></h3><p><?=e($item['organization']??$item['technologies']??$item['issuer']??'')?><?php if(!empty($item['period'])):?> · <?=e($item['period'])?><?php endif;?></p></div><span class="cms-order">Ordem <?=e($item['order'])?></span><div><?php admin_project_badge($item);?></div><div class="action-group"><a class="action-btn" href="cms.php?tab=<?=e($tab)?>&amp;edit=<?=e($item['id'])?>">Editar</a><form method="post"><?php cms_hidden($csrf,$record['revision'],'toggle',$item['id']);?><button class="action-btn" type="submit"><?=(int)$item['published']===1?'Ocultar':'Publicar'?></button></form><form method="post" data-confirm="Excluir este registro permanentemente?"><?php cms_hidden($csrf,$record['revision'],'delete',$item['id']);?><button class="action-btn action-danger" type="submit">Excluir</button></form></div></article><?php endforeach;?></div>
+<div class="cms-list"><?php foreach($data as $item):?><article class="cms-list-row"><div class="cms-list-name"><h3><?=e($item['title'])?></h3><p><?=e($item['organization']??$item['technologies']??$item['issuer']??'')?><?php if(!empty($item['period'])):?> · <?=e($item['period'])?><?php endif;?></p></div><span class="cms-order">Ordem <?=e($item['order'])?></span><div><?php admin_project_badge($item);?></div><div class="action-group"><a class="action-btn" href="conteudo?tab=<?=e($tab)?>&amp;edit=<?=e($item['id'])?>">Editar</a><form method="post"><?php cms_hidden($csrf,$record['revision'],'toggle',$item['id']);?><button class="action-btn" type="submit"><?=(int)$item['published']===1?'Ocultar':'Publicar'?></button></form><form method="post" data-confirm="Excluir este registro permanentemente?"><?php cms_hidden($csrf,$record['revision'],'delete',$item['id']);?><button class="action-btn action-danger" type="submit">Excluir</button></form></div></article><?php endforeach;?></div>
 <?php endif;?></section>
 <?php endif;endif;admin_navigation_end();?>

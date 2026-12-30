@@ -11,12 +11,13 @@ try {
     require dirname(__DIR__,2) . '/private/portfolio/bootstrap.php';
     require dirname(__DIR__,2) . '/private/portfolio/cms.php';
     require dirname(__DIR__,2) . '/private/portfolio/analytics.php';
+    require dirname(__DIR__,2) . '/private/portfolio/project_images.php';
     security_headers();
     start_session();
     $action = $_GET['action'] ?? '';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if ($action === 'init' && $method === 'GET') {
-        $projects = database()->query('SELECT title,category,description,technologies,code_url,live_url,image_url,status FROM portfolio_projects WHERE published=1 ORDER BY sort_order ASC,id DESC')->fetchAll();
+        $projects = public_projects(database());
         $cms = null;
         try { $cms = cms_public(database()); } catch (Throwable $ex) { /* Old installations keep the static content until migrated. */ }
         respond(200,['ok'=>true,'projects'=>$projects,'csrf'=>csrf_token(),'cms'=>$cms]);

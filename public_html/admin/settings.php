@@ -6,6 +6,7 @@ require dirname(__DIR__, 2) . '/private/portfolio/branding.php';
 require dirname(__DIR__, 2) . '/private/portfolio/migrations.php';
 security_headers();
 start_session();
+admin_legacy_redirect(admin_route('settings',array_intersect_key($_GET,array_flip(['tab','edit','days']))));
 if (!is_admin()) {
     header('Location: ./', true, 303);
     exit;
@@ -17,7 +18,7 @@ unset($_SESSION['settings_flash']);
 
 function settings_redirect(string $tab, string $message): void {
     $_SESSION['settings_flash'] = $message;
-    header('Location: settings.php?tab=' . $tab, true, 303);
+    header('Location: configuracoes?tab=' . $tab, true, 303);
     exit;
 }
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
@@ -86,8 +87,8 @@ if ($tab === 'identity') {
         $migrationError = 'Não foi possível consultar o histórico de migrações.';
     }
 }
-$logoUrl = '../api/branding.php?asset=logo' . ($logo !== null ? '&v=' . $logo['version'] : '');
-$faviconUrl = '../api/branding.php?asset=favicon' . ($favicon !== null ? '&v=' . $favicon['version'] : '');
+$logoUrl = '../api/branding?asset=logo' . ($logo !== null ? '&v=' . $logo['version'] : '');
+$faviconUrl = '../api/branding?asset=favicon' . ($favicon !== null ? '&v=' . $favicon['version'] : '');
 ?>
 <?php admin_navigation_start('settings', 'Configurações', $csrf, null, true); ?>
 <header class="workspace-heading"><div><h1>Configurações</h1><p>Gerencie a identidade do portfólio e a estrutura do banco de dados.</p></div></header>

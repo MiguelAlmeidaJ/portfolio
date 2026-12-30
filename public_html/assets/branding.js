@@ -2,7 +2,7 @@
 (() => {
   const script = document.currentScript;
   if (!script?.src) return;
-  const endpoint = new URL('../api/branding.php', script.src);
+  const endpoint = new URL('../api/branding', script.src);
   function assetURL(asset, version = '') {
     const url = new URL(endpoint.href);
     url.searchParams.set('asset', asset);

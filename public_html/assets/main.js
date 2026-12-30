@@ -26,6 +26,17 @@ function safeExternalURL(value) {
     return ['https:','http:'].includes(url.protocol) ? url.href : null;
   } catch { return null; }
 }
+function projectImageURL(value) {
+  const external=safeExternalURL(value);
+  if(external)return external;
+  if(typeof value!=='string')return null;
+  try {
+    const url=new URL(value,document.baseURI);
+    const endpoint=new URL('api/imagem-projeto',document.baseURI);
+    if(url.origin===endpoint.origin&&url.pathname===endpoint.pathname&&/^\d+$/.test(url.searchParams.get('id')||''))return url.href;
+  }catch{}
+  return null;
+}
 function externalLink(label,url) {
   const parsed=safeExternalURL(url);
   if(!parsed) return null;
@@ -41,7 +52,7 @@ function renderProjects(){
   for(const p of shown){
     const category=Object.hasOwn(labels,p.category)?p.category:'web';
     const card=element('article','project-card');
-    const image=safeExternalURL(p.image_url);
+    const image=projectImageURL(p.image_url);
     if(image){
       const media=element('div','project-media');
       const img=element('img');
@@ -78,7 +89,7 @@ function internalDocumentURL(value) {
   if(typeof value!=='string')return null;
   try {
     const url=new URL(value,document.baseURI);
-    const endpoint=new URL('api/document.php',document.baseURI);
+    const endpoint=new URL('api/documento',document.baseURI);
     if(url.origin===endpoint.origin&&url.pathname===endpoint.pathname)return url.href;
   }catch{}
   return null;
@@ -156,12 +167,12 @@ function renderCms(cms) {
 function sendVisit(){
   if(visitSent||!csrf||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
   visitSent=true;
-  fetch('api/index.php?action=visit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf}),keepalive:true}).catch(()=>{});
+  fetch('api/portfolio?action=visit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf}),keepalive:true}).catch(()=>{});
 }
 function notify(message,isError=false){status.textContent=message;status.classList.toggle('error',isError);}
 async function initialize(){
   try {
-    const response=await fetch('api/index.php?action=init',{headers:{Accept:'application/json'},credentials:'same-origin'});
+    const response=await fetch('api/portfolio?action=init',{headers:{Accept:'application/json'},credentials:'same-origin'});
     if(!response.ok)throw new Error();
     const data=await response.json();
     if(data.ok!==true||!Array.isArray(data.projects)||typeof data.csrf!=='string')throw new Error();
@@ -206,7 +217,7 @@ form.addEventListener('submit',async e=>{
   try{
     if(!csrf&&!(await initialize())){status.dataset.unavailable='true';notify('O formulário está temporariamente indisponível. Fale comigo pelo LinkedIn.',true);return;}
     const data=Object.fromEntries(new FormData(form));data.csrf=csrf;
-    const res=await fetch('api/index.php?action=contact',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},credentials:'same-origin',body:JSON.stringify(data)});
+    const res=await fetch('api/portfolio?action=contact',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},credentials:'same-origin',body:JSON.stringify(data)});
     const result=await res.json();
     if(!res.ok||result.ok!==true){
       if(res.status===403)csrf='';

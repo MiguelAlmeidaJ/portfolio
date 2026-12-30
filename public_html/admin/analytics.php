@@ -4,14 +4,15 @@ require dirname(__DIR__,2).'/private/portfolio/bootstrap.php';
 require dirname(__DIR__,2).'/private/portfolio/admin_layout.php';
 require dirname(__DIR__,2).'/private/portfolio/analytics.php';
 security_headers();start_session();
-if(!is_admin()){header('Location: index.php',true,303);exit;}
+admin_legacy_redirect(admin_route('analytics',array_intersect_key($_GET,array_flip(['tab','edit','days']))));
+if(!is_admin()){header('Location: ./',true,303);exit;}
 $days=(int)($_GET['days']??30);if(!in_array($days,[7,30,90],true))$days=30;
 $report=null;
 try{$report=analytics_report(database(),$days);}catch(Throwable $e){error_log('Portfolio analytics report: '.$e->getMessage());}
 admin_navigation_start('analytics','Analytics',csrf_token());
 ?>
 <header class="workspace-heading"><div><h1>Analytics</h1><p>Acompanhe as visualizações registradas no portfólio.</p></div></header>
-<?php if(!$report):?><section class="workspace-panel empty-state"><strong>Analytics indisponível</strong><p>Execute as migrações pendentes e confirme a conexão com o banco.</p><a class="btn btn-primary" href="settings.php?tab=database">Abrir Database ↗</a></section>
+<?php if(!$report):?><section class="workspace-panel empty-state"><strong>Analytics indisponível</strong><p>Execute as migrações pendentes e confirme a conexão com o banco.</p><a class="btn btn-primary" href="configuracoes?tab=database">Abrir Database ↗</a></section>
 <?php else:?>
 <nav class="cms-tabs" aria-label="Período do relatório"><?php foreach([7,30,90] as $v):?><a href="?days=<?=$v?>" <?=$days===$v?'class="active" aria-current="page"':''?>><?=$v?> dias</a><?php endforeach;?></nav>
 <section class="dashboard-metrics" aria-label="Resumo de visitas"><?php foreach([['Visualizações','views'],['Sessões por dia (soma)','sessions'],['Visualizações hoje','today'],['Dias com atividade','active']] as [$label,$key]):?><article class="metric-card"><div class="metric-top"><?=e($label)?></div><strong><?=e(number_format($report[$key],0,',','.'))?></strong></article><?php endforeach;?></section>

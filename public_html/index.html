@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#0f1413">
   <meta name="color-scheme" content="dark">
   <title>Miguel Almeida | Desenvolvedor Full Stack</title>
-  <link rel="icon" href="api/branding.php?asset=favicon" data-brand-favicon>
+  <link rel="icon" href="api/branding?asset=favicon" data-brand-favicon>
   <link rel="stylesheet" href="assets/portfolio.css?v=4">
   <link rel="stylesheet" href="assets/hero.css?v=1">
   <link rel="stylesheet" href="assets/cms-public.css?v=1">
-  <script defer src="assets/main.js?v=3"></script>
-  <script defer src="assets/branding.js"></script>
+  <script defer src="assets/main.js?v=4"></script>
+  <script defer src="assets/branding.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -48,7 +48,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projetos">Conhecer meus projetos <span aria-hidden="true">↘</span></a>
           <a class="btn btn-outline" data-social="github" href="https://github.com/MiguelAlmeidaJ" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-outline" id="resume-download" href="api/document.php?kind=resume" hidden>Baixar currículo <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-outline" id="resume-download" href="api/documento?kind=resume" hidden>Baixar currículo <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta"><span data-cms="location">Brasil</span><span class="meta-divider" aria-hidden="true"></span><a data-social="linkedin" href="https://www.linkedin.com/in/miguelalmeida-dev/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><span class="meta-divider" aria-hidden="true"></span><a href="#experiencia">Minha trajetória</a></div>
       </div>
@@ -167,7 +167,7 @@
             <a data-social="instagram" href="https://www.instagram.com/miguelalmeida.dev/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <form id="contact-form" class="contact-form" method="post" action="api/index.php?action=contact">
+        <form id="contact-form" class="contact-form" method="post" action="api/portfolio?action=contact">
           <h3>Envie uma mensagem</h3>
           <div class="form-row">
             <label>Seu nome<input name="name" type="text" autocomplete="name" placeholder="Nome completo" required maxlength="120"></label>

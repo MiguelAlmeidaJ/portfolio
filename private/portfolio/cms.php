@@ -148,7 +148,7 @@ function cms_upload_pdf(array $upload): string {
     return $name;
 }
 function cms_doc_url(string $kind,string $id=''): string {
-    return 'api/document.php?kind='.rawurlencode($kind).($id!==''?'&id='.rawurlencode($id):'');
+    return 'api/documento?kind='.rawurlencode($kind).($id!==''?'&id='.rawurlencode($id):'');
 }
 /** Only published data, with file tokens stripped from the public response. */
 function cms_public(PDO $pdo): array {

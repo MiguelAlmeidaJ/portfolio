@@ -1,0 +1,22 @@
+.admin-v2 .project-image-section [hidden] {display:none!important;}
+.admin-v2 .image-source {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px;padding:0;border:0;min-width:0;}
+.admin-v2 .image-source legend {padding:0;margin:0 0 9px;font-size:13px;font-weight:650;}
+.admin-v2 .image-source label {display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#121a16;cursor:pointer;min-width:0;}
+.admin-v2 .image-source label:has(input:checked) {border-color:#63805b;background:#24382a;}
+.admin-v2 .image-source label:has(input:disabled) {opacity:.5;cursor:not-allowed;}
+.admin-v2 .image-source input {width:16px;height:16px;margin:3px 0 0;flex-shrink:0;accent-color:var(--accent);}
+.admin-v2 .image-source strong,.admin-v2 .image-source small {display:block;overflow-wrap:anywhere;}
+.admin-v2 .image-source small {color:var(--muted);font-size:11px;font-weight:400;margin-top:4px;}
+.admin-v2 .image-editor-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;align-items:start;}
+.admin-v2 .image-preview {position:relative;min-width:0;aspect-ratio:16/10;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:#101714;overflow:hidden;text-align:center;}
+.admin-v2 .image-preview img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.admin-v2 .image-preview [data-preview-placeholder] {display:grid;gap:4px;place-items:center;color:var(--muted);font-size:12px;padding:12px;}
+.admin-v2 .image-preview [data-preview-placeholder]>span {font-size:30px;color:var(--accent);line-height:1.2;}
+.admin-v2 .image-preview [data-preview-placeholder]>strong {color:var(--ink);font-size:13px;}
+.admin-v2 .image-controls {min-width:0;gap:10px;}
+.admin-v2 .image-controls .field-note {margin:7px 0 0;overflow-wrap:anywhere;}
+.admin-v2 .image-controls input[type=file] {padding:9px;font-size:12px;}
+.admin-v2 .image-controls input[type=file]::file-selector-button {border:1px solid #526b55;background:#293d2b;color:var(--ink);padding:7px;border-radius:5px;font:inherit;cursor:pointer;margin-right:7px;}
+.admin-v2 [data-image-feedback]:empty {display:none;}
+
+@media(max-width:560px){.admin-v2 .image-source{grid-template-columns:1fr;gap:7px}.admin-v2 .image-source label{padding:10px}.admin-v2 .image-editor-grid{gap:12px}}
