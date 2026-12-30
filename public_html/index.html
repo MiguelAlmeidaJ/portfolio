@@ -9,6 +9,7 @@
   <title>Miguel Almeida | Desenvolvedor Full Stack</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/portfolio.css?v=3">
+  <link rel="stylesheet" href="assets/hero.css?v=1">
   <script defer src="assets/main.js?v=2"></script>
 </head>
 <body>
@@ -26,41 +27,65 @@
     </div>
   </header>
   <main id="conteudo">
-    <section class="container hero" id="inicio">
+    <section class="container hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-frame" aria-hidden="true">
+        <span class="frame-beam frame-beam-top"></span>
+        <span class="frame-beam frame-beam-corner"></span>
+        <span class="frame-stripes frame-stripes-top"></span>
+        <span class="frame-stripes frame-stripes-bottom"></span>
+      </div>
       <div class="hero-copy">
-        <p class="hero-intro"><span class="intro-rule" aria-hidden="true"></span> Olá, eu sou</p>
-        <h1>Miguel<br>Almeida<span>.</span></h1>
-        <p class="hero-role">Desenvolvedor Full Stack</p>
-        <p class="hero-description">Construo aplicações web pensando em todo o sistema: da experiência de quem utiliza a interface à lógica de negócio, às integrações e aos dados.</p>
+        <p class="hero-intro"><span class="intro-rule" aria-hidden="true"></span> Desenvolvedor Full Stack</p>
+        <h1 id="hero-title">
+          <span class="hero-line">Eu transformo</span>
+          <span class="hero-line">ideias em</span>
+          <span class="hero-line hero-highlight">soluções</span>
+          <span class="hero-line">digitais<span class="hero-period">.</span></span>
+        </h1>
+        <p class="hero-description">Sou Miguel Almeida. Desenvolvo aplicações web com foco em interfaces bem construídas, arquitetura, integrações e experiências que funcionam de ponta a ponta.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projetos">Conhecer meus projetos <span aria-hidden="true">↘</span></a>
           <a class="btn btn-outline" href="https://github.com/MiguelAlmeidaJ" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-meta"><span>Brasil</span><span class="meta-divider" aria-hidden="true"></span><a href="https://www.linkedin.com/in/miguelalmeida-dev/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><span class="meta-divider" aria-hidden="true"></span><a href="#experiencia">Minha trajetória</a></div>
       </div>
-      <div class="hero-panel">
-        <div class="panel-heading">
-          <span class="panel-label">Minha atuação</span>
-          
+      <div class="hero-visual" role="img" aria-label="Ilustração de um editor de código TypeScript com o perfil de Miguel Almeida, desenvolvedor Full Stack. Áreas de atuação: frontend, APIs, integrações e bancos de dados.">
+        <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+        <div class="editor-window" aria-hidden="true">
+          <div class="editor-toolbar">
+            <div class="editor-controls"><i></i><i></i><i></i></div>
+            <span class="editor-filename">developer.ts</span>
+            <span class="editor-language">TS</span>
+          </div>
+          <ol class="editor-code">
+            <li><code><span class="code-comment">// O prazer de resolver problemas.</span></code></li>
+            <li><code><span class="code-keyword">const</span> developer = {</code></li>
+            <li><code>  name: <span class="code-string">'Miguel Almeida'</span>,</code></li>
+            <li><code>  role: <span class="code-string">'Full Stack'</span>,</code></li>
+            <li><code>  stack: [</code></li>
+            <li><code>    <span class="code-string">'TypeScript'</span>, <span class="code-string">'React'</span>,</code></li>
+            <li><code>    <span class="code-string">'Node.js'</span>, <span class="code-string">'SQL'</span></code></li>
+            <li><code>  ],</code></li>
+            <li><code>  mindset: <span class="code-string">'Sempre evoluindo'</span></code></li>
+            <li><code>};</code></li>
+          </ol>
+          <div class="editor-status">
+            <span><span class="editor-status-dot"></span> TypeScript</span>
+            <span>UTF-8 <strong>✓</strong></span>
+          </div>
         </div>
-        <h2>Da interface<br>ao banco de dados<span>.</span></h2>
-        <div class="architecture" aria-label="Camadas de desenvolvimento: interface, lógica e dados">
-          <div class="arch-row">
-            <span class="arch-icon interface-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="arch-copy"><strong>Interface</strong><span>React · Next.js · TypeScript</span></div>
-          </div>
-          <div class="arch-connector" aria-hidden="true"></div>
-          <div class="arch-row">
-            <span class="arch-icon logic-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="arch-copy"><strong>API e lógica de negócio</strong><span>Node.js · NestJS</span></div>
-          </div>
-          <div class="arch-connector" aria-hidden="true"></div>
-          <div class="arch-row">
-            <span class="arch-icon data-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="arch-copy"><strong>Dados</strong><span>MySQL · PostgreSQL · SQL Server</span></div>
-          </div>
+        <div class="hero-callout hero-callout-api" aria-hidden="true">
+          <span class="hero-callout-icon">↔</span>
+          <span><small>Camada de serviço</small><strong>APIs &amp; integrações</strong></span>
         </div>
-        <div class="panel-footer"><span>Desenvolvimento web desde 2021</span><span class="panel-point" aria-hidden="true"></span></div>
+        <div class="hero-callout hero-callout-data" aria-hidden="true">
+          <span class="hero-callout-icon hero-data-icon"><i></i></span>
+          <span><small>Camada de dados</small><strong>Banco de dados</strong></span>
+        </div>
+        <div class="hero-architecture" aria-hidden="true">
+          <span>Frontend</span><span class="hero-architecture-line"></span><span>Backend</span><span class="hero-architecture-line"></span><span>Database</span>
+        </div>
       </div>
     </section>
     <section class="work-section" id="projetos">
