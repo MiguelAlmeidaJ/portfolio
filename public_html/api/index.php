@@ -9,13 +9,26 @@ function respond(int $status, array $payload): void {
 }
 try {
     require dirname(__DIR__,2) . '/private/portfolio/bootstrap.php';
+    require dirname(__DIR__,2) . '/private/portfolio/cms.php';
+    require dirname(__DIR__,2) . '/private/portfolio/analytics.php';
     security_headers();
     start_session();
     $action = $_GET['action'] ?? '';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if ($action === 'init' && $method === 'GET') {
         $projects = database()->query('SELECT title,category,description,technologies,code_url,live_url,image_url,status FROM portfolio_projects WHERE published=1 ORDER BY sort_order ASC,id DESC')->fetchAll();
-        respond(200,['ok'=>true,'projects'=>$projects,'csrf'=>csrf_token()]);
+        $cms = null;
+        try { $cms = cms_public(database()); } catch (Throwable $ex) { /* Old installations keep the static content until migrated. */ }
+        respond(200,['ok'=>true,'projects'=>$projects,'csrf'=>csrf_token(),'cms'=>$cms]);
+    }
+    if ($action === 'visit' && $method === 'POST') {
+        if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0)>1024) respond(413,['ok'=>false]);
+        if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) respond(415,['ok'=>false]);
+        $raw = file_get_contents('php://input',false,null,0,1025);
+        $data = is_string($raw) && strlen($raw)<=1024 ? json_decode($raw,true) : null;
+        if (!is_array($data) || !csrf_valid($data['csrf'] ?? null)) respond(403,['ok'=>false]);
+        try { analytics_record(database()); } catch (Throwable $ex) { /* Analytics is optional and never blocks the site. */ }
+        respond(200,['ok'=>true]);
     }
     if ($action !== 'contact' || $method !== 'POST') respond(404,['ok'=>false,'message'=>'Recurso não encontrado.']);
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0)>16000) respond(413,['ok'=>false,'message'=>'Mensagem muito grande.']);

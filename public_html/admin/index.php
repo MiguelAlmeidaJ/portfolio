@@ -275,6 +275,8 @@ if ($databaseError||$listError): ?><p class="admin-alert error" role="alert"><?=
     </div><?php endif; ?>
   </section>
 </div>
+<section class="workspace-panel quick-panel"><div><h2>Gerenciar conteúdo</h2><p>Textos, experiências, habilidades, currículo e certificados.</p></div><a href="cms.php" class="btn btn-outline">Abrir conteúdo ↗</a></section>
+<section class="workspace-panel quick-panel"><div><h2>Analytics do portfólio</h2><p>Consulte visualizações e sessões registradas por dia.</p></div><a href="analytics.php" class="btn btn-outline">Ver Analytics ↗</a></section>
 <section class="workspace-panel quick-panel"><div><h2>Configurações do site</h2><p>Atualize a identidade visual e acompanhe a saúde do banco de dados.</p></div><a href="settings.php" class="btn btn-outline">Abrir configurações ↗</a></section>
 
 <?php elseif ($view==='projects'): ?>

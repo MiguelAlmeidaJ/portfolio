@@ -155,6 +155,8 @@ function database_expected_schema(): array {
     return [
         'portfolio_projects' => ['id','title','category','description','technologies','code_url','live_url','image_url','status','published','sort_order','created_at'],
         'portfolio_messages' => ['id','name','email','subject','message','is_read','created_at'],
+        'portfolio_cms' => ['section','payload','revision','updated_at'],
+        'portfolio_analytics_daily' => ['visit_date','page_views','daily_sessions'],
     ];
 }
 

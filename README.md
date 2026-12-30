@@ -9,7 +9,7 @@ Site responsivo, feito com HTML, CSS e JavaScript puro. PHP 8.1+ é utilizado pa
 - Administração em /admin/ com login, criação, edição, publicação e exclusão de projetos.
 - Caixa de mensagens do formulário; leia, marque e exclua contatos no painel. Não há envio automático de e-mail nesta versão.
 - Dados iniciais e cards ilustrativos; revise os textos, estados dos projetos e links antes de divulgar o site. A imagem de cada card pode ser substituída por uma captura real usando uma URL HTTPS no painel.
-- A apresentação pessoal, tecnologias, experiência e links sociais estão em public_html/index.html.
+- Conteúdo, experiências, grupos de habilidades, currículo e certificados são gerenciados no CMS. A página HTML original permanece como fallback até a API responder.
 
 ## Requisitos
 
@@ -81,7 +81,7 @@ Abra http://127.0.0.1:8000. O servidor embutido serve apenas para desenvolviment
 
 ## Personalização
 
-- public_html/index.html: nome, bio, experiências, links sociais, títulos e metadados.
+- public_html/index.html: estrutura e conteúdo inicial de fallback; use Admin → Conteúdo para gerenciar os dados dinâmicos. O título e a descrição editados são aplicados em JavaScript e podem não aparecer para robôs que não executam JS.
 - public_html/assets/style.css: cores, tipografia, layout, responsividade.
 - public_html/assets/main.js: renderização dos projetos, menu, filtros e formulário. Ajuste fallbackProjects se alterar os projetos iniciais.
 - public_html/assets/favicon.png: ícone da aba.
@@ -109,3 +109,12 @@ Adicione à pasta `private/portfolio/migrations/` um arquivo PHP versionado no f
 
 As duas migrações iniciais usam CREATE TABLE IF NOT EXISTS para reconhecer instalações já existentes sem alterar os dados. Na primeira execução, o controle `portfolio_schema_migrations` será criado. O executor registra versão, checksum SHA-256 e data, usa um bloqueio MySQL para impedir concorrência e bloqueia históricos com arquivos modificados ou removidos. Nunca edite migrações aplicadas; crie novas versões. Não há rollback automático de DDL no MySQL. Se uma migração falhar, revise os logs e a estrutura antes de executar novamente.
 
+
+## CMS e Analytics
+
+Após atualizar por Git, faça um backup do banco e da pasta privada e acesse **Admin → Configurações → Database**. Execute as migrações pendentes. As novas migrações criam apenas as tabelas `portfolio_cms` e `portfolio_analytics_daily`. Não reimporte o SQL em uma instalação existente. O conteúdo original funciona como padrão até ser salvo no CMS. Uma lista salva vazia é mantida vazia; não recria os registros apagados.
+
+- **Conteúdo:** edite textos e links, experiências, grupos de habilidades e tecnologias, currículo e certificados. A ordem e a visibilidade dos registros são configuráveis. As alterações são protegidas por revisão otimista, para não sobrescrever edições simultâneas de outras abas. Os padrões iniciais refletem a home existente.
+- **Documentos:** PDFs de até 8 MB (sujeitos a `upload_max_filesize` e `post_max_size`). O PHP precisa da extensão fileinfo e permissão de escrita na pasta privada `private/portfolio/documents/`; os arquivos nunca são versionados nem ficam na raiz pública. O download é autorizado conforme a publicação atual ou a sessão administrativa. Para substituir/remover PDFs, salve o formulário. Faça backup dos arquivos com o banco. Evite divulgar dados pessoais desnecessários. Certificados podem ter também link de validação.
+- **Analytics:** agrega visualizações e sessões diárias no fuso de Brasília. Conta somente após a ativação, com JavaScript e sessão existente, no máximo a cada dez segundos por sessão. Exclui acessos administrativos autenticados, preferências DNT/GPC e agentes reconhecidos como robôs por uma heurística simples. Não identifica pessoas únicas e não é um sistema antifraude. Não registra IPs, agentes ou IDs de sessão na tabela de analytics. O usuário da hospedagem ainda deve considerar os logs de acesso do servidor e a política de privacidade.
+- As novas telas são opcionais antes das migrations: se o banco ainda não tem as tabelas, o site mantém o conteúdo estático e o painel orienta a atualização.

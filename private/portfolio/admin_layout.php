@@ -5,15 +5,17 @@ function admin_navigation_start(string $active, string $title, string $csrf, ?in
     $navigation = [
         'dashboard' => ['index.php','Dashboard','⌂'],
         'projects' => ['index.php?view=projects','Projetos','▦'],
-        'messages' => ['index.php?view=messages','Mensagens','✉'],
-        'settings' => ['settings.php','Configurações','⚙'],
+        'messages' => ['index.php?view=messages','Mensagens','✉︎'],
+        'cms' => ['cms.php','Conteúdo','≡'],
+        'analytics' => ['analytics.php','Analytics','▥'],
+        'settings' => ['settings.php','Configurações','⚙︎'],
     ];
     ?>
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark">
 <title><?= e($title) ?> · Miguel Almeida</title>
 <link rel="icon" href="../api/branding.php?asset=favicon" data-brand-favicon>
-<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/admin.css?v=2"><link rel="stylesheet" href="../assets/admin-ui.css?v=1">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/admin.css?v=2"><link rel="stylesheet" href="../assets/admin-ui.css?v=2"><link rel="stylesheet" href="../assets/cms-admin.css?v=1">
 <?php if ($settings): ?><link rel="stylesheet" href="../assets/settings.css"><?php endif; ?>
 <script defer src="../assets/admin.js"></script><script defer src="../assets/branding.js"></script>
 </head>

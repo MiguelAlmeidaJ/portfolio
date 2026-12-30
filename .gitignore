@@ -10,3 +10,4 @@
 *.sql
 !/database.sql
 .DS_Store
+/private/portfolio/documents/
