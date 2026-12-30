@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__, 2) . '/private/portfolio/bootstrap.php';
+require dirname(__DIR__, 2) . '/private/portfolio/admin_layout.php';
 require dirname(__DIR__, 2) . '/private/portfolio/branding.php';
 require dirname(__DIR__, 2) . '/private/portfolio/migrations.php';
 security_headers();
@@ -88,23 +89,8 @@ if ($tab === 'identity') {
 $logoUrl = '../api/branding.php?asset=logo' . ($logo !== null ? '&v=' . $logo['version'] : '');
 $faviconUrl = '../api/branding.php?asset=favicon' . ($favicon !== null ? '&v=' . $favicon['version'] : '');
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow">
-  <title>Configurações · Miguel Almeida</title>
-  <link rel="icon" href="../api/branding.php?asset=favicon" data-brand-favicon>
-  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/admin.css?v=2"><link rel="stylesheet" href="../assets/settings.css">
-  <script defer src="../assets/admin.js"></script><script defer src="../assets/branding.js"></script>
-</head>
-<body class="admin-body">
-<header class="site-header"><div class="container nav-wrap">
-  <a href="../" class="brand" data-brand-logo aria-label="Ver portfólio"><span class="logo-mark">m<span>.</span></span><span>Meu portfólio / painel</span></a>
-  <form method="post" action="./"><input type="hidden" name="csrf" value="<?= e($csrf) ?>"><input type="hidden" name="action" value="logout"><button class="btn btn-outline" type="submit">Sair</button></form>
-</div></header>
-<main class="container admin-main settings-main">
-  <a class="settings-back" href="./">← Voltar ao painel</a>
-  <div class="admin-heading"><div><div class="eyebrow">Painel administrativo</div><h1>Configurações</h1><p>Gerencie a identidade do portfólio e a estrutura do banco de dados.</p></div><a href="../" class="btn btn-outline" target="_blank" rel="noopener">Ver portfólio ↗</a></div>
+<?php admin_navigation_start('settings', 'Configurações', $csrf, null, true); ?>
+<header class="workspace-heading"><div><h1>Configurações</h1><p>Gerencie a identidade do portfólio e a estrutura do banco de dados.</p></div></header>
   <?php if ($error !== ''): ?><p class="admin-alert error" role="alert"><?= e($error) ?></p><?php endif; ?>
   <?php if ($notice !== ''): ?><p class="admin-alert" role="status"><?= e($notice) ?></p><?php endif; ?>
   <nav class="settings-tabs" aria-label="Seções de configurações">
@@ -188,4 +174,4 @@ $faviconUrl = '../api/branding.php?asset=favicon' . ($favicon !== null ? '&v=' .
       <?php endif; ?>
     </section>
   <?php endif; ?>
-</main></body></html>
+<?php admin_navigation_end(); ?>
