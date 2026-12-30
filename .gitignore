@@ -1,0 +1,11 @@
+/private/portfolio/config.php*
+/private/portfolio/config.local.php*
+.env
+.env.*
+*.bak
+*.backup
+*.log
+*.zip
+*.sql
+!/database.sql
+.DS_Store
