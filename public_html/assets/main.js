@@ -5,11 +5,11 @@ const fallbackProjects = [
   {title:'Pet Virtual',category:'desktop',description:'Protótipo de um companheiro virtual para desktop, com animações, estados autônomos e interação com a tela.',technologies:'Desktop, Interatividade',code_url:'',live_url:'',image_url:'',status:'Protótipo'}
 ];
 const labels = {web:'Aplicação web',sistemas:'Sistema de gestão',desktop:'Desktop'};
-const glyphs = {web:'</>',sistemas:'▦',desktop:'✦'};
 let projects = fallbackProjects;
 let currentFilter = 'todos';
 let csrf = '';
 const grid = document.querySelector('#project-grid');
+const projectCount = document.querySelector('#project-count');
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
 const element = (tag,cls,content) => {
@@ -35,27 +35,42 @@ function externalLink(label,url) {
 function renderProjects(){
   const shown=projects.filter(p=>currentFilter==='todos'||p.category===currentFilter);
   grid.replaceChildren();
+  if(projectCount) projectCount.textContent=shown.length+' '+(shown.length===1?'projeto':'projetos');
   if(!shown.length){grid.append(element('p','empty-grid','Nenhum projeto publicado nesta categoria.'));return;}
   for(const p of shown){
-    const category=labels[p.category]?p.category:'web';
+    const category=Object.hasOwn(labels,p.category)?p.category:'web';
     const card=element('article','project-card');
-    const art=element('div','project-art '+category);
-    art.setAttribute('aria-hidden','true');
-    art.append(element('span','art-type',labels[category].toUpperCase()),element('span','art-glyph',glyphs[category]),element('span','art-code','MIGUEL / DEV'));
     const image=safeExternalURL(p.image_url);
-    if(image){const img=element('img');img.src=image;img.alt='';img.loading='lazy';img.addEventListener('error',()=>img.remove());art.append(img);}
+    if(image){
+      const media=element('div','project-media');
+      const img=element('img');
+      img.alt='Imagem do projeto '+p.title;
+      img.loading='lazy';
+      img.decoding='async';
+      img.addEventListener('error',()=>media.remove(),{once:true});
+      img.src=image;
+      media.append(img);
+      card.append(media);
+    }
     const body=element('div','project-body');
-    body.append(element('div','project-category',labels[category]),element('h3','',p.title),element('p','',p.description));
-    const list=element('ul','tag-list');
-    for(const technology of (p.technologies||'').split(',').map(x=>x.trim()).filter(Boolean)){list.append(element('li','',technology));}
-    body.append(list);
+    const top=element('div','project-top');
+    top.append(element('span','project-category',labels[category]));
+    if(p.status)top.append(element('span','project-note',p.status));
+    body.append(top,element('h3','',p.title),element('p','',p.description));
+    const technologies=(p.technologies||'').split(',').map(x=>x.trim()).filter(Boolean);
+    if(technologies.length){
+      const list=element('ul','tag-list');
+      for(const technology of technologies)list.append(element('li','',technology));
+      body.append(list);
+    }
     const links=element('div','project-links');
     const live=externalLink('Ver projeto',p.live_url);
     const code=externalLink('Ver código',p.code_url);
     if(live)links.append(live);
     if(code)links.append(code);
-    if(p.status)links.append(element('span','project-note',p.status));
-    body.append(links);card.append(art,body);grid.append(card);
+    if(links.childElementCount)body.append(links);
+    card.append(body);
+    grid.append(card);
   }
 }
 function notify(message,isError=false){status.textContent=message;status.classList.toggle('error',isError);}
@@ -84,7 +99,17 @@ menuButton.addEventListener('click',()=>{
   const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.querySelector('.sr-only').textContent=open?'Fechar menu':'Abrir menu';
 });
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('open')){
+    closeMenu();
+    menuButton.focus();
+  }
+});
+document.addEventListener('click',e=>{
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!menuButton.contains(e.target))closeMenu();
+});
+const desktopMedia=window.matchMedia('(min-width: 851px)');
+desktopMedia.addEventListener('change',e=>{if(e.matches)closeMenu();});
 document.querySelector('#year').textContent=String(new Date().getFullYear());
 form.addEventListener('submit',async e=>{
   e.preventDefault();
